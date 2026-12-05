@@ -67,32 +67,18 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-Создайте базу данных MySQL `shishki` и укажите параметры подключения в `.env`:
-
-```dotenv
-APP_NAME="Шишки"
-APP_ENV=local
-APP_DEBUG=true
-APP_URL=http://127.0.0.1:8000
-
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=shishki
-DB_USERNAME=root
-DB_PASSWORD=
-```
-
-Запуск:
+Для быстрого локального показа отдельный сервер MySQL не нужен: используйте SQLite. В `.env` оставьте `DB_CONNECTION=sqlite`, затем выполните:
 
 ```bash
+touch database/database.sqlite
 php artisan migrate
+php artisan make:filament-resource BookingRequest --generate
 php artisan make:filament-user
 npm run build
 php artisan serve
 ```
 
-Откройте `http://127.0.0.1:8000`. Не коммитьте `.env`, пароли, API-ключи и секреты платёжной системы.
+Откройте `http://127.0.0.1:8000`. Панель администратора будет доступна по адресу `http://127.0.0.1:8000/admin`. Для production позже переключим подключение на MySQL. Не коммитьте `.env`, пароли, API-ключи и секреты платёжной системы.
 
 ## Статус разработки
 
