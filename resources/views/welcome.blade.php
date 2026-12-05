@@ -89,7 +89,8 @@
             <div class="booking-image"></div><div class="booking-overlay"></div>
             <div class="booking-inner">
                 <div class="booking-copy"><p class="eyebrow light"><span></span> ВАШ ОТДЫХ НАЧИНАЕТСЯ ЗДЕСЬ</p><h2>Пора сменить<br>городской шум<br>на <em>тишину леса.</em></h2><p>Оставьте заявку — администратор свяжется с вами, уточнит свободные даты и поможет с бронированием.</p><div class="booking-small">ЗАЯВКА НЕ ЯВЛЯЕТСЯ ПОДТВЕРЖДЕНИЕМ БРОНИ</div></div>
-                <form class="booking-form" id="booking-form">
+                <form class="booking-form" id="booking-form" method="POST" action="{{ route('booking.store') }}">
+                    @csrf
                     <h3>Оставить заявку</h3><p>Расскажите немного о поездке</p>
                     <label>Ваше имя<input name="name" type="text" placeholder="Как к вам обращаться?" required minlength="2"></label>
                     <label>Телефон<input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required></label>
