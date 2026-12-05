@@ -46,7 +46,7 @@ git clone https://github.com/levpalch9-lang/shishki.git
 cd shishki
 
 composer create-project laravel/laravel /tmp/shishki-laravel
-rsync -a --exclude='.git' --exclude='README.md' /tmp/shishki-laravel/ ./
+rsync -a --exclude='.git' --exclude='README.md' --exclude='.gitignore' /tmp/shishki-laravel/ ./
 
 composer require filament/filament:"^5.0"
 php artisan filament:install --panels
