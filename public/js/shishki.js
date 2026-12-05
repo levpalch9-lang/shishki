@@ -14,6 +14,35 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+
+    // Align section content itself below the sticky header, not the padded section edge.
+    const header = document.querySelector('.site-header');
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+            const hash = link.getAttribute('href');
+            if (!hash || hash === '#') return;
+
+            const target = document.querySelector(hash);
+            if (!target) return;
+
+            event.preventDefault();
+            nav?.classList.remove('open');
+            toggle?.setAttribute('aria-expanded', 'false');
+
+            const headerHeight = header?.getBoundingClientRect().height || 0;
+            const sectionPadding = Number.parseFloat(getComputedStyle(target).paddingTop) || 0;
+            const targetTop = hash === '#top'
+                ? 0
+                : window.scrollY + target.getBoundingClientRect().top + sectionPadding - headerHeight - 22;
+
+            history.pushState(null, '', hash);
+            window.scrollTo({
+                top: Math.max(0, targetTop),
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+        });
+    });
+
     const cottageSelect = document.querySelector('#cottage-select');
     document.querySelectorAll('.choose-cottage, .cottage-photo[data-cottage]').forEach((item) => {
         item.addEventListener('click', () => {
